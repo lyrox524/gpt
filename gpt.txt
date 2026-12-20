@@ -1,0 +1,1521 @@
+> cd ~/BugBounty-AI-MVP
+
+python3 -m pytest backend/tests -q
+EEE.EEEEEEE....FFF.FFFFFF..FFF                                           [100%]
+==================================== ERRORS ====================================
+_________ ERROR at setup of test_session_health_and_settings_contract __________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_session_health_and_settin0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_session_health_and_settin0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03e01b5c0>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd38c20>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ ERROR at setup of test_invalid_settings_and_missing_if_match_use_common_error _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_invalid_settings_and_miss0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_invalid_settings_and_miss0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03e01b360>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd842d0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ ERROR at setup of test_exact_origin_with_invalid_referer_rejects_before_handler _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_exact_origin_with_invalid0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_exact_origin_with_invalid0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dbf8710>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd856d0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+___ ERROR at setup of test_safe_request_accepts_exact_origin_without_referer ___
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_safe_request_accepts_exac0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_safe_request_accepts_exac0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd656a0>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd82650>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+____ ERROR at setup of test_request_body_limit_and_null_settings_rejection _____
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_request_body_limit_and_nu0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_request_body_limit_and_nu0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd65bf0>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd82ea0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_________ ERROR at setup of test_settings_api_rejects_data_root_change _________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_settings_api_rejects_data0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_settings_api_rejects_data0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dcf7250>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dcbf650>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_________ ERROR at setup of test_safe_origin_fallback_and_invalid_host _________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_safe_origin_fallback_and_0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_safe_origin_fallback_and_0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dcf6450>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd64490>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_______ ERROR at setup of test_non_browser_bearer_file_and_origin_policy _______
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_non_browser_bearer_file_a0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_non_browser_bearer_file_a0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dc45c70>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd667a0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ ERROR at setup of test_unsafe_browser_request_requires_exact_origin_session_and_csrf _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_unsafe_browser_request_re0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_unsafe_browser_request_re0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dc44320>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc5af50>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ ERROR at setup of test_validation_error_redacts_request_and_has_referrer_policy _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_validation_error_redacts_0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_validation_error_redacts_0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dcff690>
+
+    @pytest.fixture
+    def client(app_config: AppConfig, engine: Engine, monkeypatch):
+        monkeypatch.setenv("BUGBOUNTY_AI_DATA_DIR", str(app_config.data_root))
+>       command.upgrade(Config(str(Path(__file__).resolve().parents[1] / "alembic.ini")), "head")
+
+backend/tests/conftest.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc78550>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+=================================== FAILURES ===================================
+________________ test_fresh_alembic_upgrade_creates_all_tables _________________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_fresh_alembic_upgrade_cre0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_fresh_alembic_upgrade_cre0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03d9d9160>
+
+    def test_fresh_alembic_upgrade_creates_all_tables(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_database.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc22030>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_______ test_schema_checks_reject_invalid_enum_and_duplicate_source_key ________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_schema_checks_reject_inva0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_schema_checks_reject_inva0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd20e90>
+
+    def test_schema_checks_reject_invalid_enum_and_duplicate_source_key(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_database.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc46300>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+__________ test_alembic_downgrade_and_upgrade_on_disposable_database ___________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_alembic_downgrade_and_upg0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd21d90>
+
+    def test_alembic_downgrade_and_upgrade_on_disposable_database(app_config, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_database.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dcff310>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_____________________ test_all_enums_are_present_in_schema _____________________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_all_enums_are_present_in_0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_all_enums_are_present_in_0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd62150>
+
+    def test_all_enums_are_present_in_schema(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_database.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc010f0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+______________ test_settings_revision_and_audit_commit_atomically ______________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_settings_revision_and_aud0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_settings_revision_and_aud0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dcf9910>
+
+    def test_settings_revision_and_audit_commit_atomically(app_config, engine, monkeypatch):
+        from tests.unit.test_database import migrate_to_head
+    
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_settings.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd0a270>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+____________________ test_stale_settings_revision_rejected _____________________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_stale_settings_revision_r0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_stale_settings_revision_r0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dbfdf90>
+
+    def test_stale_settings_revision_rejected(app_config, engine, monkeypatch):
+        from tests.unit.test_database import migrate_to_head
+        from sqlalchemy.orm import Session
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_settings.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd20710>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ test_data_root_cannot_change_after_initialization_and_existing_data_is_preserved _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_data_root_cannot_change_a0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_data_root_cannot_change_a0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dbfe670>
+tmp_path = PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_data_root_cannot_change_a0')
+
+    def test_data_root_cannot_change_after_initialization_and_existing_data_is_preserved(app_config, engine, monkeypatch, tmp_path):
+        from app.models import Project
+        from sqlalchemy.orm import Session
+        from tests.unit.test_database import migrate_to_head
+    
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_settings.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dd20b90>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+___________ test_submitting_the_initialized_data_root_is_idempotent ____________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_submitting_the_initialize0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_submitting_the_initialize0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dbce9f0>
+
+    def test_submitting_the_initialized_data_root_is_idempotent(app_config, engine, monkeypatch):
+        from tests.unit.test_database import migrate_to_head
+        from sqlalchemy.orm import Session
+    
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_settings.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc28680>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+___ test_legacy_stored_data_root_is_reported_as_the_actual_initialized_root ____
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_legacy_stored_data_root_i0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_legacy_stored_data_root_i0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd13450>
+tmp_path = PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_legacy_stored_data_root_i0')
+
+    def test_legacy_stored_data_root_is_reported_as_the_actual_initialized_root(app_config, engine, monkeypatch, tmp_path):
+        from sqlalchemy.orm import Session
+        from tests.unit.test_database import migrate_to_head
+    
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_settings.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc29e90>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ test_non_finding_graph_edges_mutate_database_and_append_audit_for_every_edge _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_non_finding_graph_edges_m0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_non_finding_graph_edges_m0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dd121d0>
+
+    def test_non_finding_graph_edges_mutate_database_and_append_audit_for_every_edge(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_state_machine.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc2b960>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+__________ test_legal_transition_rolls_back_record_and_audit_together __________
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_legal_transition_rolls_ba0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_legal_transition_rolls_ba0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dbf79a0>
+
+    def test_legal_transition_rolls_back_record_and_audit_together(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_state_machine.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc54680>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+_ test_every_finding_transition_mutates_and_audits_and_every_forbidden_edge_rejects _
+
+app_config = AppConfig(data_root=PosixPath('/tmp/pytest-of-mehemmed/pytest-16/test_every_finding_transition_0/data'), runtime_dir=P...0/data/bugbounty-ai.sqlite3', bind_host='127.0.0.1', bind_port=8000, busy_timeout_ms=5000, allow_localhost_alias=False)
+engine = Engine(sqlite:////tmp/pytest-of-mehemmed/pytest-16/test_every_finding_transition_0/data/bugbounty-ai.sqlite3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb03dc50ec0>
+
+    def test_every_finding_transition_mutates_and_audits_and_every_forbidden_edge_rejects(app_config, engine, monkeypatch):
+>       migrate_to_head(app_config.data_root, monkeypatch)
+
+backend/tests/unit/test_state_machine.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/unit/test_database.py:17: in migrate_to_head
+    command.upgrade(config, "head")
+/usr/lib/python3/dist-packages/alembic/command.py:463: in upgrade
+    script = ScriptDirectory.from_config(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3/dist-packages/alembic/script/base.py:186: in from_config
+    return ScriptDirectory(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <alembic.script.base.ScriptDirectory object at 0x7fb03dc559c0>
+dir = PosixPath('alembic'), file_template = '%(rev)s_%(slug)s'
+truncate_slug_length = None, version_locations = None, sourceless = False
+output_encoding = 'utf-8', timezone = None, hooks = []
+recursive_version_locations = False
+messaging_opts = immutabledict({'quiet': False})
+
+    def __init__(
+        self,
+        dir: Union[str, os.PathLike[str]],  # noqa: A002
+        file_template: str = _default_file_template,
+        truncate_slug_length: Optional[int] = 40,
+        version_locations: Optional[
+            Sequence[Union[str, os.PathLike[str]]]
+        ] = None,
+        sourceless: bool = False,
+        output_encoding: str = "utf-8",
+        timezone: Optional[str] = None,
+        hooks: list[PostWriteHookConfig] = [],
+        recursive_version_locations: bool = False,
+        messaging_opts: MessagingOptions = cast(
+            "MessagingOptions", util.EMPTY_DICT
+        ),
+    ) -> None:
+        self.dir = _preserving_path_as_str(dir)
+        self.version_locations = [
+            _preserving_path_as_str(p) for p in version_locations or ()
+        ]
+        self.file_template = file_template
+        self.truncate_slug_length = truncate_slug_length or 40
+        self.sourceless = sourceless
+        self.output_encoding = output_encoding
+        self.revision_map = revision.RevisionMap(self._load_revisions)
+        self.timezone = timezone
+        self.hooks = hooks
+        self.recursive_version_locations = recursive_version_locations
+        self.messaging_opts = messaging_opts
+    
+        if not os.access(dir, os.F_OK):
+>           raise util.CommandError(
+                f"Path doesn't exist: {dir}.  Please use "
+                "the 'init' command to create a new "
+                "scripts folder."
+            )
+E           alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the 'init' command to create a new scripts folder.
+
+/usr/lib/python3/dist-packages/alembic/script/base.py:105: CommandError
+=========================== short test summary info ============================
+ERROR backend/tests/integration/test_api.py::test_session_health_and_settings_contract - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_invalid_settings_and_missing_if_match_use_common_error - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_exact_origin_with_invalid_referer_rejects_before_handler - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_safe_request_accepts_exact_origin_without_referer - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_request_body_limit_and_null_settings_rejection - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_settings_api_rejects_data_root_change - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_safe_origin_fallback_and_invalid_host - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_non_browser_bearer_file_and_origin_policy - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_unsafe_browser_request_requires_exact_origin_session_and_csrf - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+ERROR backend/tests/integration/test_api.py::test_validation_error_redacts_request_and_has_referrer_policy - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_database.py::test_fresh_alembic_upgrade_creates_all_tables - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_database.py::test_schema_checks_reject_invalid_enum_and_duplicate_source_key - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_database.py::test_alembic_downgrade_and_upgrade_on_disposable_database - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_database.py::test_all_enums_are_present_in_schema - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_settings.py::test_settings_revision_and_audit_commit_atomically - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_settings.py::test_stale_settings_revision_rejected - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_settings.py::test_data_root_cannot_change_after_initialization_and_existing_data_is_preserved - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_settings.py::test_submitting_the_initialized_data_root_is_idempotent - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_settings.py::test_legacy_stored_data_root_is_reported_as_the_actual_initialized_root - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_state_machine.py::test_non_finding_graph_edges_mutate_database_and_append_audit_for_every_edge - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_state_machine.py::test_legal_transition_rolls_back_record_and_audit_together - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+FAILED backend/tests/unit/test_state_machine.py::test_every_finding_transition_mutates_and_audits_and_every_forbidden_edge_rejects - alembic.util.exc.CommandError: Path doesn't exist: alembic.  Please use the...
+12 failed, 8 passed, 10 errors in 2.21s
+ ~/BugBounty-AI-MVP | main                               1 err | 5s | 15:55:23 
+
